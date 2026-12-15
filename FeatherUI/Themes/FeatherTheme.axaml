@@ -1,0 +1,523 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:ui="using:FeatherUI.Controls"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+        FeatherUI 控件主题 —— InfinityUI 的圆角替代版。
+
+        InfinityUI：CornerRadius 恒 0、1px 描边分层、无阴影。
+        FeatherUI：四级圆角令牌 + 柔和投影 + 背景/阴影过渡；
+        语义色仍然只有红/黄/绿，而主题色从黑白两极换成克制的蓝。
+        模板全部自绘，不继承第三方视觉主题；请把本 StyleInclude 放在应用样式最后。
+    -->
+
+    <Styles.Resources>
+        <!-- 通知关闭按钮：独立小主题，避免依赖宿主是否加载了 Fluent 主题 -->
+        <ControlTheme x:Key="FuiToastCloseTheme" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource FuiMuted}" />
+            <Setter Property="Width" Value="26" />
+            <Setter Property="Height" Value="26" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="{DynamicResource FuiRadiusPill}"
+                            Name="PART_Root">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        <Border.Transitions>
+                            <Transitions>
+                                <BrushTransition Property="Background" Duration="0:0:0.14" />
+                            </Transitions>
+                        </Border.Transitions>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#PART_Root">
+                <Setter Property="Background" Value="{DynamicResource FuiSurfaceAlt}" />
+            </Style>
+            <Style Selector="^:pressed /template/ Border#PART_Root">
+                <Setter Property="Background" Value="{DynamicResource FuiBorder}" />
+            </Style>
+        </ControlTheme>
+
+        <!--  ==================== 按钮  ====================  -->
+        <ControlTheme x:Key="{x:Type ui:FeatherButton}" TargetType="ui:FeatherButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource FuiOnSurface}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FuiBorderStrong}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="{DynamicResource FuiControlPadding}" />
+            <Setter Property="Height" Value="{DynamicResource FuiControlHeight}" />
+            <Setter Property="FontSize" Value="{DynamicResource FuiFontSize}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource FuiRadiusMd}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="UseLayoutRounding" Value="True" />
+            <Setter Property="Template">
+                <ControlTemplate TargetType="ui:FeatherButton">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Name="PART_Root">
+                        <Panel>
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              Foreground="{TemplateBinding Foreground}"
+                                              HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              Margin="{TemplateBinding Padding}"
+                                              Name="PART_ContentPresenter"
+                                              VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            <Border BorderBrush="{DynamicResource FuiAccent}"
+                                    BorderThickness="2"
+                                    CornerRadius="{TemplateBinding CornerRadius}"
+                                    IsHitTestVisible="False"
+                                    IsVisible="False"
+                                    Margin="2"
+                                    Name="PART_Focus" />
+                        </Panel>
+                        <Border.Transitions>
+                            <Transitions>
+                                <BrushTransition Property="Background" Duration="0:0:0.16" />
+                                <BrushTransition Property="BorderBrush" Duration="0:0:0.16" />
+                                <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.16" />
+                            </Transitions>
+                        </Border.Transitions>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+
+            <!-- 主操作：主题色实心 + 轻微投影 -->
+            <Style Selector="^[Variant=Primary]">
+                <Setter Property="Background" Value="{DynamicResource FuiAccent}" />
+                <Setter Property="Foreground" Value="{DynamicResource FuiOnAccent}" />
+                <Setter Property="BorderThickness" Value="0" />
+            </Style>
+            <Style Selector="^[Variant=Primary] /template/ Border#PART_Root">
+                <Setter Property="BoxShadow" Value="0 4 14 0 #333B6FE0" />
+            </Style>
+            <Style Selector="^[Variant=Primary]:pointerover /template/ Border#PART_Root">
+                <Setter Property="Opacity" Value="0.88" />
+                <Setter Property="BoxShadow" Value="0 6 18 0 #443B6FE0" />
+            </Style>
+            <Style Selector="^[Variant=Primary]:pressed /template/ Border#PART_Root">
+                <Setter Property="Opacity" Value="0.74" />
+                <Setter Property="BoxShadow" Value="0 2 8 0 #223B6FE0" />
+            </Style>
+
+            <!-- 次操作：浅描边，悬停时描边染上主题色 -->
+            <Style Selector="^[Variant=Secondary]:pointerover /template/ Border#PART_Root">
+                <Setter Property="Background" Value="{DynamicResource FuiSurfaceRaised}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource FuiAccent}" />
+                <Setter Property="BoxShadow" Value="0 3 10 0 #1A000000" />
+            </Style>
+            <Style Selector="^[Variant=Secondary]:pressed /template/ Border#PART_Root">
+                <Setter Property="Background" Value="{DynamicResource FuiSurfaceAlt}" />
+            </Style>
+
+            <!-- 纯文字 -->
+            <Style Selector="^[Variant=Ghost]">
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Foreground" Value="{DynamicResource FuiMuted}" />
+            </Style>
+            <Style Selector="^[Variant=Ghost]:pointerover /template/ Border#PART_Root">
+                <Setter Property="Background" Value="{DynamicResource FuiSurfaceRaised}" />
+            </Style>
+            <Style Selector="^[Variant=Ghost]:pointerover">
+                <Setter Property="Foreground" Value="{DynamicResource FuiOnSurface}" />
+            </Style>
+
+            <!-- 破坏性操作：全库唯一允许用红的按钮 -->
+            <Style Selector="^[Variant=Danger]">
+                <Setter Property="Background" Value="{DynamicResource FuiDanger}" />
+                <Setter Property="Foreground" Value="White" />
+                <Setter Property="BorderThickness" Value="0" />
+            </Style>
+            <Style Selector="^[Variant=Danger]:pointerover /template/ Border#PART_Root">
+                <Setter Property="Opacity" Value="0.88" />
+                <Setter Property="BoxShadow" Value="0 5 16 0 #33F0524F" />
+            </Style>
+
+            <!-- 紧凑 / 禁用 / 焦点 -->
+            <Style Selector="^[IsCompact=True]">
+                <Setter Property="Height" Value="{DynamicResource FuiControlHeightCompact}" />
+                <Setter Property="Padding" Value="12,0" />
+                <Setter Property="FontSize" Value="{DynamicResource FuiFontSizeSmall}" />
+                <Setter Property="CornerRadius" Value="{DynamicResource FuiRadiusSm}" />
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.45" />
+                <Setter Property="Cursor" Value="Arrow" />
+            </Style>
+            <Style Selector="^:focus-visible /template/ Border#PART_Focus">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+        </ControlTheme>
+
+        <!--  ==================== 图标按钮  ====================  -->
+        <ControlTheme x:Key="{x:Type ui:FeatherIconButton}" TargetType="ui:FeatherIconButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource FuiMuted}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FuiBorder}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="{DynamicResource FuiRadiusSm}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate TargetType="ui:FeatherIconButton">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Height="{TemplateBinding BoxSize}"
+                            Name="PART_Root"
+                            Width="{TemplateBinding BoxSize}">
+                        <Panel>
+                            <TextBlock FontFamily="{TemplateBinding GlyphFontFamily}"
+                                       FontSize="{TemplateBinding IconSize}"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       HorizontalAlignment="Center"
+                                       IsVisible="{TemplateBinding HasGlyph}"
+                                       Text="{TemplateBinding Glyph}"
+                                       VerticalAlignment="Center" />
+                            <Border BorderBrush="{DynamicResource FuiAccent}"
+                                    BorderThickness="2"
+                                    CornerRadius="{TemplateBinding CornerRadius}"
+                                    IsHitTestVisible="False"
+                                    IsVisible="False"
+                                    Margin="2"
+                                    Name="PART_Focus" />
+                        </Panel>
+                        <Border.Transitions>
+                            <Transitions>
+                                <BrushTransition Property="Background" Duration="0:0:0.16" />
+                                <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.16" />
+                            </Transitions>
+                        </Border.Transitions>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#PART_Root">
+                <Setter Property="Background" Value="{DynamicResource FuiSurfaceRaised}" />
+                <Setter Property="BoxShadow" Value="0 3 10 0 #1A000000" />
+            </Style>
+            <Style Selector="^:pointerover">
+                <Setter Property="Foreground" Value="{DynamicResource FuiOnSurface}" />
+            </Style>
+            <Style Selector="^:pressed /template/ Border#PART_Root">
+                <Setter Property="Background" Value="{DynamicResource FuiSurfaceAlt}" />
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.45" />
+            </Style>
+            <Style Selector="^:focus-visible /template/ Border#PART_Focus">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+        </ControlTheme>
+
+        <!--  ==================== 胶囊开关  ====================  -->
+        <ControlTheme x:Key="{x:Type ui:FeatherToggleSwitch}" TargetType="ui:FeatherToggleSwitch">
+            <Setter Property="Background" Value="{DynamicResource FuiSurfaceAlt}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FuiBorderStrong}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate TargetType="ui:FeatherToggleSwitch">
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{DynamicResource FuiRadiusPill}"
+                                Height="{TemplateBinding TrackHeight}"
+                                Name="PART_Track"
+                                VerticalAlignment="Center"
+                                Width="{TemplateBinding TrackWidth}">
+                            <Border Background="{DynamicResource FuiOnSurface}"
+                                    CornerRadius="{DynamicResource FuiRadiusPill}"
+                                    Height="18"
+                                    HorizontalAlignment="Left"
+                                    Margin="3,0,0,0"
+                                    Name="PART_Thumb"
+                                    Width="18">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <ThicknessTransition Property="Margin" Duration="0:0:0.18" />
+                                    </Transitions>
+                                </Border.Transitions>
+                            </Border>
+                            <Border.Transitions>
+                                <Transitions>
+                                    <BrushTransition Property="Background" Duration="0:0:0.18" />
+                                    <BrushTransition Property="BorderBrush" Duration="0:0:0.18" />
+                                </Transitions>
+                            </Border.Transitions>
+                        </Border>
+                        <TextBlock FontSize="{DynamicResource FuiFontSizeSmall}"
+                                   Foreground="{DynamicResource FuiMuted}"
+                                   IsVisible="False"
+                                   Name="PART_OnContent"
+                                   Text="{TemplateBinding OnContent}"
+                                   VerticalAlignment="Center" />
+                        <TextBlock FontSize="{DynamicResource FuiFontSizeSmall}"
+                                   Foreground="{DynamicResource FuiMuted}"
+                                   Name="PART_OffContent"
+                                   Text="{TemplateBinding OffContent}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:checked /template/ Border#PART_Track">
+                <Setter Property="Background" Value="{DynamicResource FuiAccent}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource FuiAccent}" />
+            </Style>
+            <Style Selector="^:checked /template/ Border#PART_Thumb">
+                <Setter Property="Background" Value="White" />
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="Margin" Value="0,0,3,0" />
+            </Style>
+            <Style Selector="^:pointerover /template/ Border#PART_Track">
+                <Setter Property="BorderBrush" Value="{DynamicResource FuiAccent}" />
+            </Style>
+            <Style Selector="^:checked /template/ TextBlock#PART_OnContent">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^:checked /template/ TextBlock#PART_OffContent">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^:disabled">
+                <Setter Property="Opacity" Value="0.45" />
+            </Style>
+            <Style Selector="^:focus-visible /template/ Border#PART_Track">
+                <Setter Property="BorderBrush" Value="{DynamicResource FuiAccent}" />
+                <Setter Property="BoxShadow" Value="0 0 0 3 #333B6FE0" />
+            </Style>
+        </ControlTheme>
+
+        <!--  ==================== 圆角卡片  ====================  -->
+        <ControlTheme x:Key="{x:Type ui:FeatherCard}" TargetType="ui:FeatherCard">
+            <Setter Property="Background" Value="{DynamicResource FuiSurfaceAlt}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FuiBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource FuiRadiusLg}" />
+            <Setter Property="ContentPadding" Value="{DynamicResource FuiCardPadding}" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Top" />
+            <Setter Property="Template">
+                <ControlTemplate TargetType="ui:FeatherCard">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            BoxShadow="0 4 16 0 #1A000000"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Name="PART_Root">
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          Margin="{TemplateBinding ContentPadding}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        <Border.Transitions>
+                            <Transitions>
+                                <BrushTransition Property="Background" Duration="0:0:0.18" />
+                                <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.18" />
+                            </Transitions>
+                        </Border.Transitions>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^[IsRaised=True]">
+                <Setter Property="Background" Value="{DynamicResource FuiSurfaceRaised}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource FuiBorder}" />
+            </Style>
+            <Style Selector="^[IsRaised=True] /template/ Border#PART_Root">
+                <Setter Property="BoxShadow" Value="0 10 28 0 #29000000" />
+            </Style>
+            <Style Selector="^[ShowBorder=False] /template/ Border#PART_Root">
+                <Setter Property="BorderThickness" Value="0" />
+            </Style>
+        </ControlTheme>
+
+        <!--  ==================== 导航项  ====================  -->
+        <ControlTheme x:Key="{x:Type ui:FeatherNavItem}" TargetType="ui:FeatherNavItem">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource FuiMuted}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="FontSize" Value="{DynamicResource FuiFontSize}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource FuiRadiusMd}" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate TargetType="ui:FeatherNavItem">
+                    <Border Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Name="PART_Root">
+                        <Grid ColumnDefinitions="Auto,*">
+                            <Border Background="{DynamicResource FuiAccent}"
+                                    CornerRadius="2"
+                                    Height="18"
+                                    HorizontalAlignment="Center"
+                                    IsVisible="{TemplateBinding IsActive}"
+                                    Margin="4,0,8,0"
+                                    Name="PART_Indicator"
+                                    VerticalAlignment="Center"
+                                    Width="3" />
+                            <StackPanel Grid.Column="1"
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        Margin="{TemplateBinding Padding}"
+                                        Orientation="Horizontal"
+                                        Spacing="10"
+                                        VerticalAlignment="Center">
+                                <TextBlock FontFamily="{TemplateBinding GlyphFontFamily}"
+                                           FontSize="16"
+                                           Foreground="{TemplateBinding Foreground}"
+                                           IsVisible="{TemplateBinding HasGlyph}"
+                                           Text="{TemplateBinding Glyph}"
+                                           VerticalAlignment="Center" />
+                                <TextBlock FontSize="{TemplateBinding FontSize}"
+                                           Foreground="{TemplateBinding Foreground}"
+                                           Text="{TemplateBinding Content}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                            <Border BorderBrush="{DynamicResource FuiAccent}"
+                                    BorderThickness="2"
+                                    CornerRadius="{TemplateBinding CornerRadius}"
+                                    Grid.ColumnSpan="2"
+                                    IsHitTestVisible="False"
+                                    IsVisible="False"
+                                    Margin="2"
+                                    Name="PART_Focus" />
+                        </Grid>
+                        <Border.Transitions>
+                            <Transitions>
+                                <BrushTransition Property="Background" Duration="0:0:0.16" />
+                            </Transitions>
+                        </Border.Transitions>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+            <Style Selector="^:pointerover /template/ Border#PART_Root">
+                <Setter Property="Background" Value="{DynamicResource FuiSurfaceRaised}" />
+            </Style>
+            <Style Selector="^:pointerover">
+                <Setter Property="Foreground" Value="{DynamicResource FuiOnSurface}" />
+            </Style>
+            <Style Selector="^[IsActive=True]">
+                <Setter Property="Background" Value="{DynamicResource FuiAccentSoft}" />
+                <Setter Property="Foreground" Value="{DynamicResource FuiAccent}" />
+            </Style>
+            <Style Selector="^[IsActive=True]:pointerover /template/ Border#PART_Root">
+                <Setter Property="Background" Value="{DynamicResource FuiAccentSoft}" />
+            </Style>
+            <Style Selector="^[IsActive=True]:pointerover">
+                <Setter Property="Foreground" Value="{DynamicResource FuiAccent}" />
+            </Style>
+            <Style Selector="^[ShowIndicator=False] /template/ Border#PART_Indicator">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="^:focus-visible /template/ Border#PART_Focus">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+        </ControlTheme>
+
+        <!--  ==================== 圆角通知卡片  ====================  -->
+        <ControlTheme x:Key="{x:Type ui:FeatherToast}" TargetType="ui:FeatherToast">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <ControlTemplate TargetType="ui:FeatherToast">
+                    <Border Background="{DynamicResource FuiSurfaceRaised}"
+                            BorderBrush="{DynamicResource FuiBorder}"
+                            BorderThickness="1"
+                            BoxShadow="0 10 28 0 #33000000"
+                            CornerRadius="{DynamicResource FuiRadiusLg}"
+                            Name="PART_Root">
+                        <Grid ColumnDefinitions="5,*,Auto">
+                            <!-- 语义色条：跟随圆角裁成左侧弧形，不再是一根直角硬条 -->
+                            <Border Background="{DynamicResource FuiMuted}"
+                                    CornerRadius="16,0,0,16"
+                                    Grid.Column="0"
+                                    Name="PART_Accent" />
+                            <StackPanel Grid.Column="1"
+                                        Margin="14,11,8,11"
+                                        Spacing="4"
+                                        VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                    <Border Background="{DynamicResource FuiSurfaceAlt}"
+                                            CornerRadius="{DynamicResource FuiRadiusPill}"
+                                            Height="20"
+                                            HorizontalAlignment="Center"
+                                            Name="PART_GlyphBox"
+                                            VerticalAlignment="Center"
+                                            Width="20">
+                                        <TextBlock FontSize="11"
+                                                   FontWeight="Bold"
+                                                   Foreground="{DynamicResource FuiMuted}"
+                                                   HorizontalAlignment="Center"
+                                                   Name="PART_Glyph"
+                                                   Text="{TemplateBinding Glyph}"
+                                                   VerticalAlignment="Center" />
+                                    </Border>
+                                    <TextBlock FontSize="{DynamicResource FuiFontSizeTitle}"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource FuiOnSurface}"
+                                               Text="{TemplateBinding Title}"
+                                               VerticalAlignment="Center" />
+                                </StackPanel>
+                                <TextBlock FontSize="{DynamicResource FuiFontSize}"
+                                           Foreground="{DynamicResource FuiMuted}"
+                                           Text="{TemplateBinding Message}"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Button Background="Transparent"
+                                    BorderThickness="0"
+                                    Content="✕"
+                                    Cursor="Hand"
+                                    Grid.Column="2"
+                                    Margin="0,0,8,0"
+                                    Name="PART_Close"
+                                    Theme="{StaticResource FuiToastCloseTheme}"
+                                    VerticalAlignment="Top" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+
+            <!-- 语义色在模板里按 Level 直接取资源，换主题自动跟随 -->
+            <Style Selector="^[Level=Success] /template/ Border#PART_Accent">
+                <Setter Property="Background" Value="{DynamicResource FuiSuccess}" />
+            </Style>
+            <Style Selector="^[Level=Warning] /template/ Border#PART_Accent">
+                <Setter Property="Background" Value="{DynamicResource FuiWarning}" />
+            </Style>
+            <Style Selector="^[Level=Error] /template/ Border#PART_Accent">
+                <Setter Property="Background" Value="{DynamicResource FuiDanger}" />
+            </Style>
+
+            <Style Selector="^[Level=Success] /template/ TextBlock#PART_Glyph">
+                <Setter Property="Foreground" Value="{DynamicResource FuiSuccess}" />
+            </Style>
+            <Style Selector="^[Level=Warning] /template/ TextBlock#PART_Glyph">
+                <Setter Property="Foreground" Value="{DynamicResource FuiWarning}" />
+            </Style>
+            <Style Selector="^[Level=Error] /template/ TextBlock#PART_Glyph">
+                <Setter Property="Foreground" Value="{DynamicResource FuiDanger}" />
+            </Style>
+            <Style Selector="^[Level=Success] /template/ Border#PART_GlyphBox">
+                <Setter Property="Background" Value="{DynamicResource FuiSuccessSoft}" />
+            </Style>
+            <Style Selector="^[Level=Warning] /template/ Border#PART_GlyphBox">
+                <Setter Property="Background" Value="{DynamicResource FuiWarningSoft}" />
+            </Style>
+            <Style Selector="^[Level=Error] /template/ Border#PART_GlyphBox">
+                <Setter Property="Background" Value="{DynamicResource FuiDangerSoft}" />
+            </Style>
+        </ControlTheme>
+    </Styles.Resources>
+</Styles>

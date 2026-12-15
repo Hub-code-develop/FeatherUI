@@ -1,0 +1,88 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+        FeatherUI design tokens.
+
+        相对于 InfinityUI 的三点变化：
+        1. 所有控件元素都走圆角令牌，InfRadius(0) → FuiRadius(10) 起的四级圆角；
+        2. 层级不再只靠 1px 描边，改为「浅描边 + 柔和投影」；
+        3. 增加一个克制的主题色（蓝），红/黄/绿仍只用于语义状态。
+        令牌跟随 RequestedThemeVariant 自动在 Dark / Light 之间切换。
+    -->
+
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Dark">
+            <Color x:Key="FuiSurfaceColor">#101116</Color>
+            <Color x:Key="FuiSurfaceAltColor">#171920</Color>
+            <Color x:Key="FuiSurfaceRaisedColor">#1F222B</Color>
+            <Color x:Key="FuiBorderColor">#2B3040</Color>
+            <Color x:Key="FuiBorderStrongColor">#424A60</Color>
+            <Color x:Key="FuiOnSurfaceColor">#F4F6FB</Color>
+            <Color x:Key="FuiMutedColor">#98A1B5</Color>
+            <Color x:Key="FuiAccentColor">#7AA2F7</Color>
+            <Color x:Key="FuiOnAccentColor">#0B1020</Color>
+            <Color x:Key="FuiAccentSoftColor">#1C2942</Color>
+
+            <SolidColorBrush Color="{StaticResource FuiSurfaceColor}" x:Key="FuiSurface" />
+            <SolidColorBrush Color="{StaticResource FuiSurfaceAltColor}" x:Key="FuiSurfaceAlt" />
+            <SolidColorBrush Color="{StaticResource FuiSurfaceRaisedColor}" x:Key="FuiSurfaceRaised" />
+            <SolidColorBrush Color="{StaticResource FuiBorderColor}" x:Key="FuiBorder" />
+            <SolidColorBrush Color="{StaticResource FuiBorderStrongColor}" x:Key="FuiBorderStrong" />
+            <SolidColorBrush Color="{StaticResource FuiOnSurfaceColor}" x:Key="FuiOnSurface" />
+            <SolidColorBrush Color="{StaticResource FuiMutedColor}" x:Key="FuiMuted" />
+            <SolidColorBrush Color="{StaticResource FuiAccentColor}" x:Key="FuiAccent" />
+            <SolidColorBrush Color="{StaticResource FuiOnAccentColor}" x:Key="FuiOnAccent" />
+            <SolidColorBrush Color="{StaticResource FuiAccentSoftColor}" x:Key="FuiAccentSoft" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Light">
+            <Color x:Key="FuiSurfaceColor">#FFFFFF</Color>
+            <Color x:Key="FuiSurfaceAltColor">#F5F7FB</Color>
+            <Color x:Key="FuiSurfaceRaisedColor">#FFFFFF</Color>
+            <Color x:Key="FuiBorderColor">#DCE2ED</Color>
+            <Color x:Key="FuiBorderStrongColor">#B6C0D2</Color>
+            <Color x:Key="FuiOnSurfaceColor">#151A23</Color>
+            <Color x:Key="FuiMutedColor">#626D82</Color>
+            <Color x:Key="FuiAccentColor">#3B6FE0</Color>
+            <Color x:Key="FuiOnAccentColor">#FFFFFF</Color>
+            <Color x:Key="FuiAccentSoftColor">#E8EFFF</Color>
+
+            <SolidColorBrush Color="{StaticResource FuiSurfaceColor}" x:Key="FuiSurface" />
+            <SolidColorBrush Color="{StaticResource FuiSurfaceAltColor}" x:Key="FuiSurfaceAlt" />
+            <SolidColorBrush Color="{StaticResource FuiSurfaceRaisedColor}" x:Key="FuiSurfaceRaised" />
+            <SolidColorBrush Color="{StaticResource FuiBorderColor}" x:Key="FuiBorder" />
+            <SolidColorBrush Color="{StaticResource FuiBorderStrongColor}" x:Key="FuiBorderStrong" />
+            <SolidColorBrush Color="{StaticResource FuiOnSurfaceColor}" x:Key="FuiOnSurface" />
+            <SolidColorBrush Color="{StaticResource FuiMutedColor}" x:Key="FuiMuted" />
+            <SolidColorBrush Color="{StaticResource FuiAccentColor}" x:Key="FuiAccent" />
+            <SolidColorBrush Color="{StaticResource FuiOnAccentColor}" x:Key="FuiOnAccent" />
+            <SolidColorBrush Color="{StaticResource FuiAccentSoftColor}" x:Key="FuiAccentSoft" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!-- 语义色：两套主题共用，红/黄/绿只出现在状态语义上 -->
+    <SolidColorBrush Color="#F0524F" x:Key="FuiDanger" />
+    <SolidColorBrush Color="#E5A50A" x:Key="FuiWarning" />
+    <SolidColorBrush Color="#2FB67A" x:Key="FuiSuccess" />
+    <SolidColorBrush Color="#F0524F" Opacity="0.14" x:Key="FuiDangerSoft" />
+    <SolidColorBrush Color="#E5A50A" Opacity="0.14" x:Key="FuiWarningSoft" />
+    <SolidColorBrush Color="#2FB67A" Opacity="0.14" x:Key="FuiSuccessSoft" />
+
+    <!-- 尺寸与节奏：比 InfinityUI 略放大，给圆角留出视觉呼吸 -->
+    <x:Double x:Key="FuiControlHeight">36</x:Double>
+    <x:Double x:Key="FuiControlHeightCompact">30</x:Double>
+    <x:Double x:Key="FuiFontSize">13</x:Double>
+    <x:Double x:Key="FuiFontSizeSmall">12</x:Double>
+    <x:Double x:Key="FuiFontSizeTitle">15</x:Double>
+    <x:Double x:Key="FuiStrokeThickness">1</x:Double>
+    <Thickness x:Key="FuiControlPadding">16,0</Thickness>
+    <Thickness x:Key="FuiCardPadding">18</Thickness>
+
+    <!-- 圆角体系：替代 InfinityUI 的 FuiRadius=0 -->
+    <CornerRadius x:Key="FuiRadiusXs">4</CornerRadius>
+    <CornerRadius x:Key="FuiRadiusSm">8</CornerRadius>
+    <CornerRadius x:Key="FuiRadiusMd">10</CornerRadius>
+    <CornerRadius x:Key="FuiRadiusLg">16</CornerRadius>
+    <CornerRadius x:Key="FuiRadiusPill">999</CornerRadius>
+    <!-- 默认圆角，给「只要一个半径」的场景用 -->
+    <CornerRadius x:Key="FuiRadius">10</CornerRadius>
+</ResourceDictionary>

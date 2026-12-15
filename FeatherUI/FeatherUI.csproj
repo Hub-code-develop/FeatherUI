@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+        <RootNamespace>FeatherUI</RootNamespace>
+        <AssemblyName>FeatherUI</AssemblyName>
+        <PackageId>FeatherUI-CodeHub</PackageId>
+        <Version>0.1.0</Version>
+        <Description>FeatherUI：圆角 + 柔和阴影的现代化 Avalonia 控件库。Button / IconButton / ToggleSwitch / Card / NavItem / Toast，模板全部自绘，是 InfinityUI 直角体系的圆角替代方案。</Description>
+        <Authors>Xlord-Heliukum</Authors>
+        <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+        <RepositoryUrl>https://github.com/Hub-code-develop/FeatherUI</RepositoryUrl>
+        <PackageProjectUrl>https://github.com/Hub-code-develop/FeatherUI</PackageProjectUrl>
+        <RepositoryType>git</RepositoryType>
+        <PackageTags>avalonia;ui;controls;theme;rounded;modern;featherui</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <AvaloniaResource Include="Assets/**" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="../README.md" Pack="true" PackagePath="\" />
+    </ItemGroup>
+</Project>

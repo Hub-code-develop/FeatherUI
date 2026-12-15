@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FeatherUI.Demo/FeatherUI.Demo.csproj" />
+  <Project Path="FeatherUI/FeatherUI.csproj" />
+</Solution>

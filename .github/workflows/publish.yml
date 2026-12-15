@@ -1,0 +1,81 @@
+name: Publish
+
+# NuGet Trusted Publishing（OIDC），不依赖长期 API Key。
+# 首次使用前需在 nuget.org → Trusted Publishing 建立一条指向本仓库的 Policy：
+#   Repository Owner: Hub-code-develop
+#   Repository:       FeatherUI
+#   Workflow File:    publish.yml      ← 只写文件名
+#   Environment:      nuget
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "包版本（留空则用 csproj 的 Version）"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-featherui
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: nuget
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Pack
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${{ inputs.version }}"
+          if [ -z "$VERSION" ] && [ -n "${{ github.event.release.tag_name }}" ]; then
+            VERSION="${{ github.event.release.tag_name }}"
+            VERSION="${VERSION#v}"
+          fi
+          if [ -z "$VERSION" ] && [[ "${GITHUB_REF_NAME}" == v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          if [ -n "$VERSION" ]; then
+            dotnet pack FeatherUI/FeatherUI.csproj -c Release -o artifacts -p:Version="$VERSION"
+          else
+            dotnet pack FeatherUI/FeatherUI.csproj -c Release -o artifacts
+          fi
+          ls -la artifacts
+
+      - name: 修正包归属（必须与 policy 的 Policy Owner 一致）
+        run: python3 scripts/set_owner.py artifacts/*.nupkg CodeHub
+
+      - name: NuGet login (OIDC → 临时 API Key)
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push to nuget.org
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet nuget push artifacts/*.nupkg \
+            --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate
+          dotnet nuget push artifacts/*.snupkg \
+            --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate || true

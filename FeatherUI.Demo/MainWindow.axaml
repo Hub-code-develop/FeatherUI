@@ -1,0 +1,154 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:FeatherUI.Controls"
+        x:Class="FeatherUI.Demo.MainWindow"
+        Title="FeatherUI · 圆角控件预览"
+        Width="980"
+        Height="760"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource FuiSurface}"
+        Foreground="{DynamicResource FuiOnSurface}">
+    <Grid RowDefinitions="Auto,*">
+        <!-- 顶部标题 -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource FuiSurfaceAlt}"
+                BoxShadow="0 2 12 0 #14000000"
+                Padding="24,20">
+            <StackPanel Spacing="4">
+                <TextBlock FontSize="24"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource FuiOnSurface}"
+                           Text="FeatherUI" />
+                <TextBlock FontSize="13"
+                           Foreground="{DynamicResource FuiMuted}"
+                           Text="圆角 / 柔和阴影 / 平滑过渡 —— InfinityUI 直角体系的现代化替代" />
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Padding="24">
+            <StackPanel MaxWidth="880" Spacing="20">
+                <!-- 按钮 -->
+                <ui:FeatherCard>
+                    <StackPanel Spacing="12">
+                        <TextBlock FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Text="Button · 四种语义变体" />
+                        <WrapPanel ItemSpacing="10" LineSpacing="10">
+                            <ui:FeatherButton Content="主操作" Variant="Primary" />
+                            <ui:FeatherButton Content="次操作" Variant="Secondary" />
+                            <ui:FeatherButton Content="文字按钮" Variant="Ghost" />
+                            <ui:FeatherButton Content="删除" Variant="Danger" />
+                            <ui:FeatherButton Content="紧凑" IsCompact="True" Variant="Secondary" />
+                            <ui:FeatherButton Content="禁用" IsEnabled="False" Variant="Primary" />
+                        </WrapPanel>
+                        <ui:FeatherButton Click="ToggleTheme"
+                                          Content="切换明暗主题"
+                                          Variant="Secondary" />
+                    </StackPanel>
+                </ui:FeatherCard>
+
+                <!-- 图标按钮 + 开关 -->
+                <Grid ColumnDefinitions="*,*">
+                    <ui:FeatherCard Grid.Column="0" Margin="0,0,7,0">
+                        <StackPanel Spacing="12">
+                            <TextBlock FontSize="15"
+                                       FontWeight="SemiBold"
+                                       Text="IconButton · 圆角图标按钮" />
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <ui:FeatherIconButton Glyph="⌂" />
+                                <ui:FeatherIconButton Glyph="✎" />
+                                <ui:FeatherIconButton Glyph="⟳" />
+                                <ui:FeatherIconButton BoxSize="38"
+                                                      CornerRadius="19"
+                                                      Glyph="+" />
+                            </StackPanel>
+                        </StackPanel>
+                    </ui:FeatherCard>
+
+                    <ui:FeatherCard Grid.Column="1" Margin="7,0,0,0">
+                        <StackPanel Spacing="12">
+                            <TextBlock FontSize="15"
+                                       FontWeight="SemiBold"
+                                       Text="ToggleSwitch · 胶囊开关" />
+                            <ui:FeatherToggleSwitch IsChecked="True"
+                                                    OffContent="已关闭"
+                                                    OnContent="已开启" />
+                            <ui:FeatherToggleSwitch OffContent="离线模式" />
+                        </StackPanel>
+                    </ui:FeatherCard>
+                </Grid>
+
+                <!-- 导航 -->
+                <ui:FeatherCard>
+                    <StackPanel Spacing="12">
+                        <TextBlock FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Text="NavItem · 圆角导航项" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <ui:FeatherNavItem Content="概览"
+                                               IsActive="True"
+                                               ShowIndicator="True" />
+                            <ui:FeatherNavItem Content="资源库" ShowIndicator="True" />
+                            <ui:FeatherNavItem Content="设置" ShowIndicator="True" />
+                        </StackPanel>
+                    </StackPanel>
+                </ui:FeatherCard>
+
+                <!-- 卡片层级 -->
+                <StackPanel Spacing="12">
+                    <TextBlock FontSize="15"
+                               FontWeight="SemiBold"
+                               Text="Card · 圆角与投影层级" />
+                    <Grid ColumnDefinitions="*,*">
+                        <ui:FeatherCard Grid.Column="0"
+                                        Margin="0,0,7,0"
+                                        ContentPadding="18">
+                            <StackPanel Spacing="6">
+                                <TextBlock FontWeight="SemiBold" Text="普通卡片" />
+                                <TextBlock FontSize="12"
+                                           Foreground="{DynamicResource FuiMuted}"
+                                           Text="16px 圆角 / 1px 浅描边 / 轻投影" />
+                            </StackPanel>
+                        </ui:FeatherCard>
+                        <ui:FeatherCard Grid.Column="1"
+                                        Margin="7,0,0,0"
+                                        ContentPadding="18"
+                                        IsRaised="True"
+                                        CornerRadius="20">
+                            <StackPanel Spacing="6">
+                                <TextBlock FontWeight="SemiBold" Text="抬高卡片" />
+                                <TextBlock FontSize="12"
+                                           Foreground="{DynamicResource FuiMuted}"
+                                           Text="自定义 20px 圆角 / 更深的投影" />
+                            </StackPanel>
+                        </ui:FeatherCard>
+                    </Grid>
+                </StackPanel>
+
+                <!-- 通知 -->
+                <ui:FeatherCard>
+                    <StackPanel Spacing="12">
+                        <TextBlock FontSize="15"
+                                   FontWeight="SemiBold"
+                                   Text="Toast · 圆角通知（右下角弹出）" />
+                        <WrapPanel ItemSpacing="10" LineSpacing="10">
+                            <ui:FeatherButton Click="ShowInfo" Content="提示" Variant="Secondary" />
+                            <ui:FeatherButton Click="ShowSuccess" Content="成功" Variant="Secondary" />
+                            <ui:FeatherButton Click="ShowWarning" Content="警告" Variant="Secondary" />
+                            <ui:FeatherButton Click="ShowError" Content="错误" Variant="Secondary" />
+                        </WrapPanel>
+                    </StackPanel>
+                </ui:FeatherCard>
+
+                <TextBlock FontSize="12"
+                           Foreground="{DynamicResource FuiMuted}"
+                           Text="FeatherUI 0.1.0 · GPL-3.0-or-later · 基于 InfinityUI 的圆角重制" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- 通知宿主覆盖在内容之上 -->
+        <ui:FeatherToastHost x:Name="ToastHost"
+                             Grid.Row="0"
+                             Grid.RowSpan="2" />
+    </Grid>
+</Window>
